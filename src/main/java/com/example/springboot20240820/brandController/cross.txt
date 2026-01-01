@@ -1,0 +1,47 @@
+
+
+react 和 springboot 跨域
+在React前端与Spring Boot后端之间解决跨域问题，可以在Spring Boot后端的配置中添加跨域支持。
+
+Spring Boot中解决跨域的一种方法是使用@CrossOrigin注解。你可以在控制器或者具体的请求方法上使用这个注解来指定允许跨域的域名和请求方式。
+
+示例代码：
+
+import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+public class MyController {
+
+    // 允许所有来源的GET请求
+    @CrossOrigin(origins = "http://localhost:3000") // 或者使用通配符 "*" 允许所有域
+    @GetMapping("/api/data")
+    public String getData() {
+        // ... 处理请求并返回数据
+        return "Data";
+    }
+}
+如果你想要对所有的控制器或者请求应用跨域设置，可以使用全局配置。
+
+在Spring Boot的配置类中，你可以添加一个WebMvcConfigurer实现，并覆盖addCorsMappings方法。
+
+示例代码：
+
+import org.springframework.context.annotation.Configuration;
+import org.springframework.web.servlet.config.annotation.CorsRegistry;
+import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
+
+@Configuration
+public class WebConfig implements WebMvcConfigurer {
+
+    @Override
+    public void addCorsMappings(CorsRegistry registry) {
+        registry.addMapping("/**") // 对所有路径应用跨域设置
+                .allowedOrigins("http://localhost:3000") // 允许来自React前端的跨域请求
+                .allowedMethods("GET", "POST", "PUT", "DELETE"); // 允许的请求方法
+    }
+}
+在React前端，确保你的请求是从正确的源发起的。例如，如果你的React应用运行在http://localhost:3000，那么请求应该被允许跨域到Spring Boot应用所在的服务器。
+
+请注意，在生产环境中，你可能需要将allowedOrigins设置为实际部署的React应用的域名，并考虑安全性相关的最佳实践，例如使用特定的域名而不是*，并且只允许必要的HTTP方法。

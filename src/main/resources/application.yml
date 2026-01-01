@@ -1,0 +1,51 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    type: com.alibaba.druid.pool.DruidDataSource
+    username: root
+    password: root
+    url: jdbc:mysql://localhost:3306/test?useUnicode=true&characterEncoding=utf-8&serverTimezone=GMT&useSSL=false
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  freemarker:
+    template-loader-path: classpath:/templates
+    suffix: .ftl
+mybatis:
+  type-aliases-package: com.example.springboot20240820.pojo
+  mapper-locations: classpath:/mybatis/*.xml
+
+logging:
+  file:
+    name: log/log.log
+  level:
+    root: info
+    com:
+      example:
+        springboot20240820: info
+
+knife4j:
+  enable: true
+  openapi:
+    title: 用户管理功能
+    description: 用户的增删改查
+    email: ·gh@123.mm
+    concat: h_gao
+    url: https://123klkl.com
+    version: 1.0.0
+    group:
+      default:
+        group-name: 用户管理
+        api-rule: package
+        api-rule-resources:
+          - com.example.springboot20240820.controller
+
+mayikt:
+  userName: hahahahah
+  age: ${random.int(100)}
+
+  mail:
+    hostname: smtp.163.com
+    port: 1200
+    from: jay.xu@example.com
+
